@@ -1,0 +1,16 @@
+{
+  "name": "neocities-manager",
+  "version": "1.0.0",
+  "description": "Tool to manage Neocities site via API",
+  "main": "neocities-manager.js",
+  "scripts": {
+    "list": "node neocities-manager.js list",
+    "test": "node test-api.js"
+  },
+  "keywords": ["neocities", "api", "upload"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "form-data": "^4.0.0"
+  }
+}

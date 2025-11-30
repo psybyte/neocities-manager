@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neocities Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #666;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        input[type="file"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .file-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        .file-item:hover {
+            background: #fafafa;
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .file-icon {
+            font-size: 20px;
+        }
+
+        .file-details {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .file-meta {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #000;
+            background: #fafafa;
+        }
+
+        .upload-area.drag-over {
+            border-color: #000;
+            background: #f0f0f0;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #333;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Neocities Manager</h1>
+            <p class="subtitle">Manage your Neocities website</p>
+        </header>
+
+        <div id="status-container"></div>
+
+        <!-- Upload Section -->
+        <div class="section">
+            <div class="section-title">
+                📤 Upload Files
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <div style="font-size: 40px; margin-bottom: 10px;">📁</div>
+                <div style="font-size: 16px; font-weight: 500; margin-bottom: 5px;">
+                    Drop files here or click to browse
+                </div>
+                <div style="font-size: 14px; color: #999;">
+                    Support for multiple files
+                </div>
+                <input type="file" id="fileInput" multiple style="display: none;">
+            </div>
+
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Remote Path (optional - leave empty for root)</label>
+                <input type="text" id="remotePath" placeholder="e.g., images/ or css/styles.css">
+            </div>
+
+            <button class="btn" id="uploadBtn" disabled>
+                <span id="uploadBtnText">Upload Selected Files</span>
+            </button>
+        </div>
+
+        <!-- File List Section -->
+        <div class="section">
+            <div class="section-title">
+                📂 Files on Your Site
+                <button class="btn btn-small btn-secondary" id="refreshBtn">Refresh</button>
+            </div>
+
+            <div id="fileListContainer">
+                <div style="text-align: center; padding: 40px; color: #999;">
+                    Click "Refresh" to load files
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080';
+        let selectedFiles = [];
+
+        // Status message functions
+        function showStatus(message, type = 'info') {
+            const container = document.getElementById('status-container');
+            const status = document.createElement('div');
+            status.className = `status ${type}`;
+            status.textContent = message;
+            container.innerHTML = '';
+            container.appendChild(status);
+
+            if (type !== 'error') {
+                setTimeout(() => status.remove(), 5000);
+            }
+        }
+
+        function clearStatus() {
+            document.getElementById('status-container').innerHTML = '';
+        }
+
+        // Upload area handlers
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            fileInput.files = e.dataTransfer.files;
+            handleFileSelect();
+        });
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            selectedFiles = Array.from(fileInput.files);
+            if (selectedFiles.length > 0) {
+                uploadBtn.disabled = false;
+                uploadArea.querySelector('div:nth-child(2)').textContent =
+                    `${selectedFiles.length} file(s) selected`;
+            } else {
+                uploadBtn.disabled = true;
+            }
+        }
+
+        // Upload files
+        uploadBtn.addEventListener('click', async () => {
+            if (selectedFiles.length === 0) return;
+
+            const remotePath = document.getElementById('remotePath').value.trim();
+            const formData = new FormData();
+
+            selectedFiles.forEach(file => {
+                const fileName = remotePath ? `${remotePath}${file.name}` : file.name;
+                formData.append(fileName, file);
+            });
+
+            uploadBtn.disabled = true;
+            document.getElementById('uploadBtnText').innerHTML =
+                '<span class="loading"></span> Uploading...';
+
+            try {
+                const response = await fetch(`${API_BASE}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showStatus(`✅ Successfully uploaded ${selectedFiles.length} file(s)`, 'success');
+                    selectedFiles = [];
+                    fileInput.value = '';
+                    document.getElementById('remotePath').value = '';
+                    uploadArea.querySelector('div:nth-child(2)').textContent =
+                        'Drop files here or click to browse';
+                    loadFiles();
+                } else {
+                    showStatus(`❌ Upload failed: ${result.error}`, 'error');
+                    uploadBtn.disabled = false;
+                }
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                uploadBtn.disabled = false;
+            }
+
+            document.getElementById('uploadBtnText').textContent = 'Upload Selected Files';
+        });
+
+        // Load files
+        async function loadFiles() {
+            const container = document.getElementById('fileListContainer');
+            container.innerHTML = '<div style="text-align: center; padding: 20px;"><span class="loading"></span> Loading...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/list`);
+                const result = await response.json();
+
+                if (result.success) {
+                    displayFiles(result.files);
+                } else {
+                    container.innerHTML = `<div style="text-align: center; padding: 20px; color: #dc3545;">Error: ${result.error}</div>`;
+                }
+            } catch (error) {
+                container.innerHTML = `<div style="text-align: center; padding: 20px; color: #dc3545;">Error connecting to server. Make sure the server is running.</div>`;
+            }
+        }
+
+        function displayFiles(files) {
+            const container = document.getElementById('fileListContainer');
+
+            if (files.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #999;">No files found</div>';
+                return;
+            }
+
+            container.innerHTML = '<div class="file-list"></div>';
+            const fileList = container.querySelector('.file-list');
+
+            files.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+
+                const isDir = file.is_directory;
+                const icon = isDir ? '📁' : '📄';
+                const size = isDir ? '' : formatBytes(file.size);
+                const date = new Date(file.updated_at).toLocaleString();
+
+                item.innerHTML = `
+                    <div class="file-info">
+                        <div class="file-icon">${icon}</div>
+                        <div class="file-details">
+                            <div class="file-name">${file.path}</div>
+                            <div class="file-meta">${size} ${size ? '•' : ''} ${date}</div>
+                        </div>
+                    </div>
+                    ${!isDir && file.path !== 'index.html' ?
+                        `<button class="btn btn-small btn-danger" onclick="deleteFile('${file.path}')">Delete</button>`
+                        : ''}
+                `;
+
+                fileList.appendChild(item);
+            });
+        }
+
+        // Delete file
+        async function deleteFile(filename) {
+            if (!confirm(`Are you sure you want to delete "${filename}"?`)) {
+                return;
+            }
+
+            showStatus(`Deleting ${filename}...`, 'info');
+
+            try {
+                const response = await fetch(`${API_BASE}/delete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ files: [filename] })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showStatus(`✅ Successfully deleted ${filename}`, 'success');
+                    loadFiles();
+                } else {
+                    showStatus(`❌ Delete failed: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // Refresh button
+        document.getElementById('refreshBtn').addEventListener('click', loadFiles);
+
+        // Auto-load files on page load
+        window.addEventListener('load', () => {
+            setTimeout(loadFiles, 500);
+        });
+    </script>
+</body>
+
+</html>

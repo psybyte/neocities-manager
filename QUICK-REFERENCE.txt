@@ -1,0 +1,75 @@
+╔════════════════════════════════════════════════════════════╗
+║         NEOCITIES API - QUICK REFERENCE CARD               ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  📂 LIST FILES                                             ║
+║  .\neocities.bat list                                      ║
+║                                                            ║
+║  📤 UPLOAD FILE                                            ║
+║  .\neocities.bat upload <filename>                         ║
+║  Example: .\neocities.bat upload index.html                ║
+║                                                            ║
+║  📦 UPLOAD DIRECTORY                                       ║
+║  .\neocities.bat upload-dir <folder>                       ║
+║  Example: .\neocities.bat upload-dir ./website             ║
+║                                                            ║
+║  🗑️  DELETE FILES                                          ║
+║  .\neocities.bat delete <file1> <file2> ...                ║
+║  Example: .\neocities.bat delete old.html                  ║
+║                                                            ║
+║  ❓ HELP                                                    ║
+║  .\neocities.bat help                                      ║
+║                                                            ║
+╠════════════════════════════════════════════════════════════╣
+║  COMMON WORKFLOWS                                          ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  Update your homepage:                                     ║
+║  .\neocities.bat upload index.html                         ║
+║                                                            ║
+║  Upload to specific path:                                  ║
+║  .\neocities.bat upload style.css css/style.css            ║
+║                                                            ║
+║  Upload all images:                                        ║
+║  .\neocities.bat upload-dir ./images images                ║
+║                                                            ║
+║  Check current files:                                      ║
+║  .\neocities.bat list                                      ║
+║                                                            ║
+╠════════════════════════════════════════════════════════════╣
+║  IMPORTANT NOTES                                           ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  ⚠️  You CANNOT delete index.html                          ║
+║  ⚠️  Limit updates to one per minute                       ║
+║  ✅ Batch uploads are automatically rate-limited           ║
+║  ✅ Your API key is in neocities-apikey                    ║
+║                                                            ║
+╠════════════════════════════════════════════════════════════╣
+║  FILES IN THIS DIRECTORY                                   ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  neocities.bat ................. Main command tool         ║
+║  neocities-manager.py .......... Python implementation     ║
+║  neocities-manager.js .......... Node.js implementation    ║
+║  neocities-apikey .............. Your API key (keep safe!) ║
+║  test-page.html ................ Example page to upload    ║
+║  README.md ..................... Full documentation        ║
+║  SETUP-COMPLETE.md ............. Setup guide               ║
+║                                                            ║
+╠════════════════════════════════════════════════════════════╣
+║  TRY IT NOW!                                               ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  1. List your current files:                               ║
+║     .\neocities.bat list                                   ║
+║                                                            ║
+║  2. Upload the test page:                                  ║
+║     .\neocities.bat upload test-page.html                  ║
+║                                                            ║
+║  3. Visit your site to see the result!                     ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+Need help? Check SETUP-COMPLETE.md or README.md
+API Documentation: https://neocities.org/api
